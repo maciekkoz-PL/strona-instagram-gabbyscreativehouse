@@ -27,7 +27,7 @@
     let walls = [], list = [], w = 0, H = 0, size = 0, free = 0, raf = 0, last = 0, seen = true;
     // relative size of each cookie
     const big = { bunny: 1.3, dino: 1.16, ginger: 1.24, gold: 1.14, heart: 1.16, rocket: 1.05, santa: 1.12, house: 1.1, blooms: 1.08, tree: 1.05, deer: 1.12, snowman: 1.08 };
-    const build = () => {
+    const build = settled => {
       w = hero.clientWidth; H = hero.clientHeight; free = Math.max(150, H - document.querySelector('.intro').offsetTop - document.querySelector('.intro').offsetHeight - 12);
       size = Math.max(74, Math.min(142, Math.sqrt(w * free * .8 / 15)));
       Composite.clear(eng.world, false); pile.textContent = '';
@@ -41,7 +41,7 @@
         b.im = im; im.body = b; b.iw = b.ih = s; im.onload = fitim; pile.append(im); return b;
       });
       Composite.add(eng.world, [...walls, ...list]);
-      if (calm) for (let i = 0; i < 420; i++) Engine.update(eng, 16.6);
+      if (calm || settled) for (let i = 0; i < 420; i++) Engine.update(eng, 16.6);
       list.forEach(put); wake();
     };
     const put = b => { b.im.style.transform = `translate(${(b.position.x - b.iw / 2).toFixed(1)}px,${(b.position.y - b.ih / 2).toFixed(1)}px) rotate(${b.angle.toFixed(3)}rad)`; };
@@ -73,8 +73,8 @@
     pile.addEventListener('pointerup', drop); pile.addEventListener('pointercancel', drop);
     document.getElementById('shake').onclick = () => { list.forEach(b => kick(b, .7 + Math.random() * .6)); wake(); };
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { last = 0; wake(); } }).observe(hero);
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (hero.clientWidth && Math.abs(hero.clientWidth - w) > 8) build(); }, 200); });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (hero.clientWidth && Math.abs(hero.clientWidth - w) > 8) build(true); }, 120); });
     build();
-    window.heroBack = () => { if (hero.clientWidth && hero.clientWidth !== w) build(); };
+    window.heroBack = () => { if (hero.clientWidth && hero.clientWidth !== w) build(true); };
   } else document.getElementById('shake').hidden = true;
 }
