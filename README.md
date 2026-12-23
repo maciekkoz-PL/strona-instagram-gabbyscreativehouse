@@ -18,6 +18,11 @@ Wersja na prezentację: strona główna, kreator ciastek, malowanie i przykłado
 Ceny, składniki i alergeny, ile wcześniej zamawiać, zasady odbioru i dostawy, zgoda na użycie zdjęć.
 Po akceptacji usuń `<meta name="robots" content="noindex">` z `site/index.html`, żeby Google mogło znaleźć stronę.
 
+## Cloudflare
+
+`cloudflare/worker.js` to Worker `gabbys-creative-house`. Pokazuje folder `site/` z gałęzi `main`, więc każdy push po około minucie widać na stronie (zdjęcia do godziny). Repozytorium musi być publiczne.
+Nagłówek `x-robots-tag: noindex` w tym pliku też trzeba usunąć przy prawdziwym starcie.
+
 ## Podgląd lokalny
 
 `npx serve site`

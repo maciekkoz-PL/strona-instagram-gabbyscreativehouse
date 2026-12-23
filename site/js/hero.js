@@ -57,17 +57,17 @@
     };
     const wake = () => { raf ||= requestAnimationFrame(tick); };
     const kick = (b, k = 1) => { Matter.Sleeping.set(b, false); Body.setVelocity(b, { x: (Math.random() - .5) * 13 * k, y: -(10 + Math.random() * 8) * k }); Body.setAngularVelocity(b, (Math.random() - .5) * .4); };
-    const free = () => list.forEach(b => Matter.Sleeping.set(b, false));
+    const rouse = () => list.forEach(b => Matter.Sleeping.set(b, false));
     const at = e => { const r = pile.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     pile.addEventListener('pointerdown', e => {
       const b = e.target.body; if (!b) return;
-      if (e.pointerType === 'mouse') { e.preventDefault(); held = { b, ...at(e), t: performance.now() }; pile.setPointerCapture(e.pointerId); free(); } else { b.tap = [e.clientX, e.clientY]; }
+      if (e.pointerType === 'mouse') { e.preventDefault(); held = { b, ...at(e), t: performance.now() }; pile.setPointerCapture(e.pointerId); rouse(); } else { b.tap = [e.clientX, e.clientY]; }
       wake();
     });
     pile.addEventListener('pointermove', e => { if (held) Object.assign(held, at(e)); });
     const drop = e => {
       if (held) { if (e.type === 'pointerup' && performance.now() - held.t < 180) { kick(held.b); burst(e.clientX, e.clientY); } held = null; }
-      else if (e.type === 'pointerup' && e.target.body?.tap) { free(); kick(e.target.body); burst(e.clientX, e.clientY); }
+      else if (e.type === 'pointerup' && e.target.body?.tap) { rouse(); kick(e.target.body); burst(e.clientX, e.clientY); }
       wake();
     };
     pile.addEventListener('pointerup', drop); pile.addEventListener('pointercancel', drop);
