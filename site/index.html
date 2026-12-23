@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabby’s Creative House</title>
+<meta name="claude:search" content="Website and preview shop for a maker of handmade fondant cookies and cupcakes in Colchester. Real cookies tumble into a pile under biscuit letters you can bite; visitors design a cookie, paint one, pick an occasion, fill a box and copy an order message. Bright yellow, pink, violet and turquoise, in English and Polish. A bakery website, cookie shop, cookie designer.">
+<meta name="description" content="Handmade fondant cookies and cupcakes for birthdays, parties and big days. Baked in Colchester.">
+<meta property="og:title" content="Gabby’s Creative House">
+<meta property="og:description" content="Handmade fondant cookies and cupcakes for birthdays, parties and big days. Baked in Colchester.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff5c97">
+<link rel="icon" href="img/cut/ginger.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/titan.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Gabby’s Creative House"><img src="img/logo.webp" alt="" width="52" height="52"></a>
+  <nav aria-label="Main">
+    <a href="#occasions" data-pl="Okazje">Occasions</a>
+    <a href="#design" data-pl="Zaprojektuj ciastko">Design a cookie</a>
+    <a href="#paint" data-pl="Malowanie">Paint</a>
+    <a href="#about" data-pl="O Gabi">About Gabby</a>
+    <a href="#shop" class="keep" data-pl="Sklep">Shop</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / Język"><button type="button" data-lang="en" aria-pressed="true" aria-label="English">EN</button><button type="button" data-lang="pl" aria-pressed="false" aria-label="Polski">PL</button></div>
+  <button type="button" class="boxbtn" id="openbox"><svg viewBox="0 0 32 28" width="28" height="25" aria-hidden="true"><path d="M3 11h26v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#fff"/><path d="M1 5h30v7H1z" fill="#ffcf33"/><path d="M13 5h6v22h-6z" fill="#5e2b97"/><path d="M16 5C12-1 5 0 7 4c1 2 6 2 9 1 3 1 8 1 9-1 2-4-5-5-9 1z" fill="#5e2b97"/></svg><span data-pl="Pudełko">Box</span> <b id="count">0</b></button>
+  <i class="drip" aria-hidden="true"></i>
+</header>
+
+<main id="v-home">
+  <section class="hero" id="home">
+    <div class="pile" id="pile" aria-hidden="true"></div>
+    <div class="intro">
+      <h1 id="name"><span class="vh">Gabby’s Creative House</span></h1>
+      <p class="lead" data-pl="Ręcznie robione ciasteczka z fondantu i babeczki na urodziny, przyjęcia i ważne dni. Pieczone w Colchester.">Handmade fondant cookies and cupcakes for birthdays, parties and big days. Baked in Colchester.</p>
+      <div class="cta"><a class="btn" href="#shop" data-pl="Zapełnij pudełko">Fill a box</a><a class="btn alt" href="#design" data-pl="Zaprojektuj ciastko">Design a cookie</a></div>
+    </div>
+  </section>
+
+  <section class="band violet sc" id="occasions">
+    <div class="play"><button type="button" id="shake" data-pl="Potrząśnij stołem">Shake the table</button><span data-pl="Litery można gryźć.">You can bite the letters.</span></div>
+    <div class="wrap occ">
+      <div>
+        <h2 data-pl="Co świętujemy?">What are we celebrating?</h2>
+        <div class="words" id="words" role="group"></div>
+      </div>
+      <div class="occpic"><div class="spin"><img id="occimg" class="round" src="img/space.jpg" alt="" width="786" height="884"></div><p id="occtext"></p><button type="button" class="btn" id="occgo"></button></div>
+    </div>
+  </section>
+
+  <section class="band aqua sc" id="design">
+    <img class="stick s1" src="img/cut/owl.webp" alt="">
+    <div class="wrap des">
+      <div class="stage"><div class="plate" id="plate"></div><p class="tip" id="tip"></p></div>
+      <div class="ctl">
+        <h2 data-pl="Zaprojektuj własne ciastko">Design your own cookie</h2>
+        <p data-pl="Dzieci wymyślają, Gabi robi prawdziwe.">Kids make it up here. Gabby makes it for real.</p>
+        <fieldset><legend data-pl="Kształt">Shape</legend><div class="opts" id="shapes"></div></fieldset>
+        <fieldset><legend data-pl="Kolor">Colour</legend><div class="opts" id="cols"></div></fieldset>
+        <div class="two"><label><span data-pl="Imię">Name</span><input id="d-name" maxlength="14" autocomplete="off"></label><label><span data-pl="Druga linijka">Second line</span><input id="d-line" maxlength="18" autocomplete="off"></label></div>
+        <div class="two">
+          <div class="seg" id="fonts" role="group" aria-label="Lettering"><button type="button" data-v="script" data-pl="Pisane">Handwriting</button><button type="button" data-v="stamp" data-pl="Stempel">Stamp</button></div>
+          <div class="seg" id="golds" role="group" aria-label="Finish"><button type="button" data-v="" data-pl="Odciśnięte">Pressed in</button><button type="button" data-v="1" data-pl="Złote">Gold</button></div>
+        </div>
+        <fieldset><legend data-pl="Ozdoby: wybierz i dotknij ciastka">Decorations: pick one, then tap the cookie</legend><div class="opts" id="tops"></div></fieldset>
+        <div class="row"><button type="button" class="btn" id="d-add"></button><button type="button" class="btn ghost" id="d-rand" data-pl="Zaskocz mnie">Surprise me</button><button type="button" class="btn ghost" id="d-undo" data-pl="Cofnij ozdobę">Undo decoration</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band blush sc" id="paint">
+    <div class="wrap pnt">
+      <div class="ctl">
+        <h2 data-pl="A teraz weź pędzel">Now grab a brush</h2>
+        <p data-pl="Gabi robi też białe ciasteczka z odciśniętym obrazkiem, które dzieci malują same. Wypróbuj jedno tutaj: farba nie wyjdzie za linie.">Gabby also makes plain white cookies with a picture pressed in, for children to paint themselves. Try one here: the paint stays inside the lines.</p>
+        <div class="seg" id="pics" role="group" aria-label="Picture"></div>
+        <div class="pots" id="pots" role="group" aria-label="Paint"></div>
+        <div class="row"><button type="button" class="btn ghost" id="p-clear" data-pl="Czyste ciastko">Clean cookie</button><button type="button" class="btn" id="p-shop" data-pl="Zamów prawdziwe do malowania">Order real ones to paint</button></div>
+      </div>
+      <div class="easel" id="easel"><div class="base" id="p-base"></div><canvas id="p-can" width="800" height="800"></canvas><svg id="p-lines" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
+      <figure class="snap a"><img src="img/paintset.jpg" alt="White cookies with pressed pictures and colouring pens" loading="lazy" width="780" height="580"></figure>
+      <figure class="snap b"><img src="img/painting.jpg" alt="Children painting cookies at a flowery table" loading="lazy" width="776" height="886"></figure>
+    </div>
+  </section>
+
+  <section class="band sun sc" id="table">
+    <img class="stick s2" src="img/cut/ginger.webp" alt=""><img class="stick s3" src="img/cut/blooms.webp" alt="">
+    <div class="wrap">
+      <div class="head"><h2 data-pl="Prosto ze stołu Gabi">Straight from Gabby’s table</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous">‹</button><button type="button" id="next" aria-label="Next">›</button></div></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0"></div>
+    <div class="wrap"><a class="btn" href="#shop" data-pl="Zobacz cały sklep">See the whole shop</a></div>
+  </section>
+
+  <section class="band white sc" id="how">
+    <div class="wrap"><h2 data-pl="Od pomysłu do pudełka">From idea to box</h2>
+      <ol class="steps">
+        <li><div class="ill" id="st1"></div><h3 data-pl="Wybierz albo wymyśl">Pick one or make one up</h3><p data-pl="Zapełnij pudełko w sklepie, zaprojektuj ciastko albo opisz, co chodzi Ci po głowie.">Fill a box in the shop, design a cookie, or describe what’s in your head.</p></li>
+        <li><div class="ill" id="st2"></div><h3 data-pl="Gabi robi je ręcznie">Gabby makes it by hand</h3><p data-pl="Wałkuje, wycina, pokrywa fondantem i odciska wybrane imię.">Rolled, cut, covered in fondant and pressed with the name you choose.</p></li>
+        <li><div class="ill" id="st3"></div><h3 data-pl="Zapakowane i gotowe">Wrapped and ready</h3><p data-pl="Do odbioru w Colchester albo z dostawą w okolicy.">Collected in Colchester, or brought to you nearby.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band pink sc" id="about">
+    <div class="wrap abt">
+      <div class="spin"><img class="round" src="img/stall.jpg" alt="Gabby behind her cookie stall at a summer fayre" loading="lazy" width="776" height="1032"></div>
+      <div>
+        <h2 data-pl="Poznaj Gabi">Meet Gabby</h2>
+        <p class="big" data-pl="Gabriela piecze w Colchester i wszystko robi własnymi rękami: kropki dinozaura, biedronki na czwórce, maleńką muszkę piernikowego ludzika.">Gabriela bakes in Colchester and makes everything with her own hands: the dinosaur’s spots, the ladybirds on the number four, the gingerbread man’s tiny bow tie.</p>
+        <p data-pl="Można ją spotkać na szkolnych festynach, za stołem z tęczowym logo. Mówi po polsku i po angielsku, więc napisy na ciasteczkach też mogą być w obu językach.">You might have met her at a school summer fayre, behind the table with the rainbow logo. She speaks English and Polish, so the writing on your cookies can be in either.</p>
+        <a class="btn alt" href="https://www.instagram.com/gabbyscreativehouse/" target="_blank" rel="noopener">@gabbyscreativehouse</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band violet sc" id="delivery">
+    <div class="wrap">
+      <h2 class="huge" data-pl="Głównie Colchester. Czasem Londyn.">Mostly Colchester. Sometimes London.</h2>
+      <div class="know">
+        <div><h3 data-pl="Colchester i okolice">Colchester and nearby</h3><p data-pl="Tu trafia większość ciasteczek. Odbiór albo dostawę ustalasz z Gabi przy zamówieniu.">This is where most of the cookies go. Agree collection or delivery with Gabby when you order.</p></div>
+        <div><h3 data-pl="Londyn i dalej">London and further</h3><p data-pl="Przy dużych zamówieniach, na przykład na wesele lub firmową imprezę, Gabi może dojechać dalej.">For big orders, such as a wedding or a company party, Gabby can travel further.</p></div>
+        <div class="gap"><h3 data-pl="Składniki i alergeny">Ingredients and allergens</h3><p data-pl="Do uzupełnienia przez Gabi.">For Gabby to fill in.</p></div>
+        <div class="gap"><h3 data-pl="Ile wcześniej zamawiać">How far ahead to order</h3><p data-pl="Do uzupełnienia przez Gabi.">For Gabby to fill in.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band aqua sc" id="ask">
+    <img class="stick s4" src="img/cut/rocket.webp" alt="">
+    <div class="wrap askw">
+      <div><h2 data-pl="Masz inny pomysł?">Got something else in mind?</h2><p class="big" data-pl="Ulubione zwierzę, zawód taty, wymyślony stwór z szuflady. Opisz go, a powstanie wiadomość do Gabi.">A favourite animal, Dad’s job, a creature from the bottom of the drawing box. Describe it and you’ll get a message ready to send to Gabby.</p></div>
+      <form id="askform" class="paper">
+        <div class="two"><label><span data-pl="Twoje imię">Your name</span><input id="a-name" required autocomplete="name"></label><label><span data-pl="Na kiedy?">When is it for?</span><input id="a-date" type="date"></label></div>
+        <label><span data-pl="Co mamy upiec?">What should we bake?</span><textarea id="a-idea" rows="4" required></textarea></label>
+        <button class="btn" data-pl="Przygotuj wiadomość">Write my message</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main id="v-shop" hidden>
+  <section class="shophead">
+    <div class="wrap"><h1 data-pl="Ciasteczkowy sklep">The cookie shop</h1>
+      <p class="sample" data-pl="Wersja pokazowa: ceny są przykładowe, dopóki Gabi nie poda swoich.">Preview: prices are examples until Gabby sets her own.</p>
+      <div class="chips" id="kinds" role="group" aria-label="Type"></div>
+      <label class="pick"><span data-pl="Okazja">Occasion</span><select id="occsel"></select></label>
+    </div>
+  </section>
+  <section class="band blush sc"><div class="wrap"><div class="grid" id="grid"></div></div></section>
+</main>
+
+<footer class="sc"><div class="wrap">
+  <img src="img/logo.webp" alt="Gabby’s Creative House" width="150" height="150" loading="lazy">
+  <div><p class="big">Gabby’s Creative House</p><p data-pl="Ciasteczka i babeczki robione ręcznie w Colchester.">Cookies and cupcakes made by hand in Colchester.</p></div>
+  <nav aria-label="Footer"><a href="#shop" data-pl="Sklep">Shop</a><a href="#design" data-pl="Zaprojektuj ciastko">Design a cookie</a><a href="#paint" data-pl="Malowanie">Paint</a><a href="#about" data-pl="O Gabi">About Gabby</a><a href="#ask" data-pl="Zapytaj Gabi">Ask Gabby</a><a href="https://www.instagram.com/gabbyscreativehouse/" target="_blank" rel="noopener">Instagram</a></nav>
+</div></footer>
+
+<dialog id="item" class="modal" aria-labelledby="i-name"><form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <div class="itemgrid"><div class="ipic" id="i-pic"></div><div>
+    <h2 id="i-name"></h2><p id="i-desc"></p><p class="price" id="i-price"></p>
+    <label><span data-pl="Napis na ciasteczkach">Words on the cookies</span><input id="i-text" maxlength="60" autocomplete="off"></label>
+    <div class="row"><div class="qty" id="i-qty"></div><button type="button" class="btn" id="i-add"></button></div><p class="small" id="i-min"></p>
+  </div></div></dialog>
+
+<dialog id="box" class="sheet" aria-labelledby="b-title"><form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="b-title" data-pl="Twoje pudełko">Your box</h2>
+  <div class="carton"><div class="lid"></div><div class="tray" id="tray"></div></div>
+  <div id="b-lines"></div>
+  <form id="order">
+    <p class="total"><span data-pl="Razem (ceny przykładowe)">Total (example prices)</span><b id="b-total"></b></p>
+    <div class="two"><label><span data-pl="Twoje imię">Your name</span><input id="o-name" required autocomplete="name"></label><label><span data-pl="Na kiedy?">When do you need it?</span><input id="o-date" type="date" required></label></div>
+    <label><span data-pl="Odbiór czy dostawa?">Collect or deliver?</span><select id="o-how"></select></label>
+    <label><span data-pl="Coś jeszcze?">Anything else?</span><textarea id="o-note" rows="2"></textarea></label>
+    <button class="btn wide" data-pl="Przygotuj zamówienie">Write my order</button>
+    <p class="small" data-pl="Nic nie zostanie pobrane ani wysłane. Dostaniesz gotową wiadomość do Gabi.">Nothing is charged or sent. You get a message ready for Gabby.</p>
+  </form>
+</dialog>
+
+<dialog id="msg" class="modal narrow" aria-labelledby="m-title"><form method="dialog"><button class="x" aria-label="Close">×</button></form>
+  <h2 id="m-title" data-pl="Wiadomość gotowa">Your message is ready</h2>
+  <p data-pl="Skopiuj ją i wyślij do Gabi na Instagramie. Ona potwierdzi termin i cenę.">Copy it and send it to Gabby on Instagram. She’ll confirm the date and the price.</p>
+  <textarea id="m-text" rows="10" readonly></textarea>
+  <div class="row"><button type="button" class="btn" id="m-copy"></button><a class="btn ghost" href="https://www.instagram.com/gabbyscreativehouse/" target="_blank" rel="noopener" data-pl="Otwórz Instagram Gabi">Open Gabby’s Instagram</a></div>
+</dialog>
+<div id="say" role="status" aria-live="polite"></div>
+
+<script src="js/matter.min.js"></script>
+<script src="js/cookie.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/paint.js"></script>
+</body>
+</html>
